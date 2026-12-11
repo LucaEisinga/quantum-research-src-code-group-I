@@ -1,0 +1,83 @@
+{
+  "n_configs": 3160,
+  "trees": [
+    "R1 \u2192 R2 \u2192 R3 \u2192 R4",
+    "R1+R4 \u2192 R2 \u2192 R3",
+    "R1+R3 \u2192 R2 \u2192 R4",
+    "R1+R3 \u2192 R4 \u2192 R2",
+    "R1+R4 \u2192 R3 \u2192 R2",
+    "R2 \u2192 R1 \u2192 R3 \u2192 R4",
+    "R2+R4 \u2192 R1 \u2192 R3",
+    "R2 \u2192 R3 \u2192 R1 \u2192 R4",
+    "R2 \u2192 R3 \u2192 R4 \u2192 R1",
+    "R2+R4 \u2192 R3 \u2192 R1",
+    "R3 \u2192 R2 \u2192 R1 \u2192 R4",
+    "R3 \u2192 R2 \u2192 R4 \u2192 R1",
+    "R3 \u2192 R4 \u2192 R2 \u2192 R1",
+    "R4 \u2192 R3 \u2192 R2 \u2192 R1"
+  ],
+  "patterns": {
+    "uniform": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05
+    ],
+    "centre_bottleneck": [
+      0.1,
+      0.1,
+      0.02,
+      0.1,
+      0.1
+    ],
+    "edge_bottleneck": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.02
+    ],
+    "alternating": [
+      0.1,
+      0.03,
+      0.1,
+      0.03,
+      0.1
+    ]
+  },
+  "base": {
+    "name": "ad5",
+    "link_probabilities": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05
+    ],
+    "node_noise": [
+      "amplitude_damping",
+      "amplitude_damping",
+      "amplitude_damping",
+      "amplitude_damping",
+      "amplitude_damping",
+      "amplitude_damping"
+    ],
+    "memory_times_s": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "attempt_time_s": 4e-05,
+    "initial_fidelity": 0.99,
+    "swap_success_probability": 0.5,
+    "swap_time_s": 0.0001,
+    "sift_factor": 1.0
+  },
+  "tie_percent": 1.0,
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "numpy": "1.26.4"
+}
