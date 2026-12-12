@@ -115,6 +115,33 @@ print(d.query("noise_strength == 1 and representation != 'X'")[[
 
 The supplied sample_results folder contains the actual default run.
 
+## Swap-order study (5 links, amplitude damping)
+
+`ad5_study.py` asks when a Werner-state planner picks the right swap tree on a 5-link chain (4 repeaters, 14 trees) with amplitude-damping memories. It uses the swap-tree simulator in `swap_chain.py`, runs only the X and Werner planners, and parallelises over scenarios with `multiprocessing`.
+
+| Experiment | What varies |
+|---|---|
+| E0 | Self-test: 14 trees, noiseless 5-link invariants, Werner exact for depolarizing memory |
+| E2 | Equal timing: swap success 1, swap time 0 |
+| E3 | Common T1 (0.01–3 s) × swap success (0.3–1) × 4 link patterns |
+| E4 | One weak node at R1–R4, T1 up to 30× shorter |
+| E5 | Source fidelity 0.95–1 |
+| E6 | 2,000 random all-damping chains |
+| E7 | R2 switched to dephasing or depolarizing |
+
+A choice counts as wrong only if its regret exceeds 1% and the 95% bootstrap interval excludes zero, so mirror-image ties are not counted as errors.
+
+```bash
+python ad5_study.py                     # all experiments on all cores (~40 min on 13 cores)
+python ad5_study.py --quick             # smoke run
+python ad5_study.py --only E3 E6        # subset
+python ad5_study.py --plot results_ad5/full_20261211T151810Z                        # redraw figures
+python ad5_study.py --plot results_ad5/full_20261211T151810Z --case 1577 1393 3144  # re-simulate failing chains over p_swap
+python make_report_figures.py results_ad5/full_20261211T151810Z                     # report figures -> report_figures/
+```
+
+`results_ad5/full_20261211T151810Z/` holds the full run: `scenarios.csv` (one row per scenario), `trees.csv` (per-tree SKR, QBER and delivery time), `summary.csv`, `case_sweep_*.csv`, the pickled tables used by `--plot`, and the figures. Werner made a significant wrong choice in 4 of 1,364 random chains with key and in none of the structured chains with equal memory lifetimes. With a dephasing node at R2 it failed in 4 of 29 chains, losing up to 100% of the key.
+
 ## Checks and sources
 
 `--self-test` compares Kraus-channel formulas, coherent Z rotation, source preparation and swapping against independent full-density-matrix calculations; also tests arbitrary complex X matrices, positivity and fidelity preservation of twirling, noiseless limits for all five channels, perfect-link limits, phase recovery under opposite rotations and the relative-error sign.
